@@ -1,0 +1,60 @@
+{
+  "name": "@buddygeo/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for BuddyGeo: OpenStreetMap geocoding, Cascade AI messy-address repair, Natural Language Spatial Q&A, Valhalla routing/isochrones/matrices, PostGIS nearby places, and async batch jobs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "test": "node --test ./test/client.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "keywords": [
+    "buddygeo",
+    "geocoding",
+    "reverse-geocoding",
+    "address-cleaning",
+    "openstreetmap",
+    "nominatim",
+    "valhalla",
+    "routing",
+    "isochrone",
+    "postgis",
+    "gis",
+    "sdk",
+    "typescript"
+  ],
+  "author": "BuddyGeo <support@buddygeo.com> (https://www.buddygeo.com)",
+  "homepage": "https://www.buddygeo.com/docs",
+  "bugs": {
+    "url": "https://github.com/BuddyGeo/buddygeo-js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuddyGeo/buddygeo-js.git"
+  }
+}
