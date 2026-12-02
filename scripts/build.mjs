@@ -26,24 +26,10 @@ const tscBin = existsSync(localTsc)
 execFileSync(tscBin, ['-p', resolve(root, 'tsconfig.json')], { stdio: 'inherit' });
 copyFileSync(resolve(dist, 'index.js'), resolve(dist, 'index.mjs'));
 
-// Emit CommonJS build alongside ESM
-execFileSync(
-  tscBin,
-  [
-    resolve(root, 'src/index.ts'),
-    '--ignoreConfig',
-    '--target',
-    'ES2022',
-    '--module',
-    'CommonJS',
-    '--esModuleInterop',
-    '--strict',
-    '--skipLibCheck',
-    '--outDir',
-    resolve(dist, 'cjs-tmp'),
-  ],
-  { stdio: 'inherit' },
-);
+// Emit CommonJS build alongside ESM (works cleanly on both TypeScript 5.x and 6.x)
+execFileSync(tscBin, ['-p', resolve(root, 'tsconfig.cjs.json')], {
+  stdio: 'inherit',
+});
 const cjsContent = readFileSync(resolve(dist, 'cjs-tmp/index.js'), 'utf8');
 writeFileSync(resolve(dist, 'index.cjs'), cjsContent, 'utf8');
 rmSync(resolve(dist, 'cjs-tmp'), { recursive: true, force: true });
